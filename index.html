@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>원룸 이사비용 계산기｜ZEERO 생활비 계산소</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #f4f4f4;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      color: #222;
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: #111;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 36px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ddd;
+      color: #111;
+    }
+
+    p {
+      margin: 0 0 18px;
+    }
+
+    .meta {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .notice {
+      background: #fff7e6;
+      border-left: 5px solid #c59b45;
+      padding: 16px;
+      margin: 22px 0;
+      border-radius: 8px;
+    }
+
+    .dark-box {
+      background: #111;
+      color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 24px 0;
+    }
+
+    .dark-box h2 {
+      color: #fff;
+      border: 0;
+      margin: 0 0 12px;
+      padding: 0;
+    }
+
+    .dark-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .dark-box li {
+      margin: 8px 0;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: bold;
+    }
+
+    select {
+      width: 100%;
+      padding: 13px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #fff;
+      box-sizing: border-box;
+    }
+
+    .check-box {
+      margin-top: 16px;
+      padding: 14px;
+      background: #f8f8f8;
+      border-radius: 8px;
+      border: 1px solid #e2e2e2;
+    }
+
+    .check-box label {
+      margin-top: 9px;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.1);
+      margin-right: 8px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #222;
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #000;
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 12px;
+      background: #eef8ee;
+      border: 1px solid #9ccc9c;
+      text-align: center;
+    }
+
+    .result-label {
+      font-size: 14px;
+      color: #477347;
+      margin-bottom: 8px;
+    }
+
+    .result-amount {
+      font-size: 28px;
+      font-weight: bold;
+      color: #145214;
+      margin-bottom: 10px;
+    }
+
+    .result-note {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0 26px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      border: 1px solid #ddd;
+      padding: 10px;
+      background: #f1f1f1;
+      text-align: left;
+    }
+
+    td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      vertical-align: top;
+    }
+
+    .price {
+      font-weight: bold;
+      white-space: nowrap;
+      color: #111;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+      margin: 12px 0 22px;
+    }
+
+    li {
+      margin: 8px 0;
+    }
+
+    .footer {
+      margin-top: 42px;
+      padding-top: 22px;
+      border-top: 1px solid #ddd;
+      color: #555;
+      font-size: 15px;
+    }
+
+    @media screen and (max-width: 520px) {
+      body {
+        padding: 12px;
+      }
+
+      .wrap {
+        padding: 20px;
+        border-radius: 12px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .result-amount {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <h1>원룸 이사비용 계산기</h1>
+
+    <div class="meta">
+      1톤 용달 · 일반이사 · 반포장 · 포장이사 · 사다리차 추가요금 계산
+    </div>
+
+    <p>
+      원룸 이사를 앞두고 제일 먼저 궁금한 건 “그래서 얼마가 드는지”입니다.
+      같은 원룸이라도 짐 양, 이동 거리, 엘리베이터 유무, 사다리차 필요 여부, 주말 여부에 따라 비용이 달라집니다.
+    </p>
+
+    <p>
+      아래 계산기는 실제 계약 전 대략적인 이사비 범위를 확인하기 위한 참고용입니다.
+      최종 금액은 업체, 날짜, 지역, 현장 조건에 따라 달라질 수 있습니다.
+    </p>
+
+    <div class="dark-box">
+      <h2>계산 전 핵심 정리</h2>
+      <ul>
+        <li>원룸 이사는 완전 정찰제가 아니라 조건별 견적제에 가깝습니다.</li>
+        <li>1톤 용달은 저렴하지만 짐 운반을 직접 해야 할 수 있습니다.</li>
+        <li>일반이사, 반포장이사, 포장이사로 갈수록 업체가 해주는 일이 늘고 비용도 올라갑니다.</li>
+        <li>사다리차, 계단 작업, 주차 문제, 주말·손 없는 날은 추가요금이 붙기 쉽습니다.</li>
+      </ul>
+    </div>
+
+    <h2>이사비 계산하기</h2>
+
+    <label for="distance">이동 거리</label>
+    <select id="distance">
+      <option value="50000">같은 동네 / 5km 이내</option>
+      <option value="80000">같은 시내 / 20km 이내</option>
+      <option value="130000">다른 지역 / 50km 이내</option>
+      <option value="200000">장거리 / 50km 이상</option>
+    </select>
+
+    <label for="load">짐 양</label>
+    <select id="load">
+      <option value="70000">짐 적음 / 박스 10개 이하</option>
+      <option value="120000">보통 / 박스와 기본 가구</option>
+      <option value="180000">많음 / 가전과 가구 다수</option>
+    </select>
+
+    <label for="moveType">이사 방식</label>
+    <select id="moveType">
+      <option value="0">운송 중심 / 직접 포장</option>
+      <option value="100000">일반이사 / 운반 도움</option>
+      <option value="180000">반포장이사 / 일부 포장 도움</option>
+      <option value="300000">포장이사에 가까운 서비스</option>
+    </select>
+
+    <div class="check-box">
+      <strong>추가 조건</strong>
+
+      <label>
+        <input type="checkbox" id="weekendFee">
+        주말·손 없는 날
+      </label>
+
+      <label>
+        <input type="checkbox" id="ladderFee">
+        사다리차 필요
+      </label>
+
+      <label>
+        <input type="checkbox" id="noElevatorFee">
+        엘리베이터 없음
+      </label>
+
+      <label>
+        <input type="checkbox" id="parkingFee">
+        주차 어려움
+      </label>
+
+      <label>
+        <input type="checkbox" id="furnitureFee">
+        가구 분해·조립
+      </label>
+    </div>
+
+    <button type="button" onclick="calculateMoveCost()">
+      예상 금액 계산하기
+    </button>
+
+    <div id="resultBox" class="result">
+      <div class="result-label">예상 이사비 범위</div>
+      <div id="resultAmount" class="result-amount"></div>
+      <div class="result-note">
+        실제 금액은 날짜, 층수, 업체, 이동 거리, 짐 양에 따라 달라질 수 있습니다.
+        최종 결정 전에는 반드시 2~3곳 이상에서 견적을 받아보세요.
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>확인 기준</strong><br>
+      버튼을 눌렀을 때 초록색 결과 박스와 금액이 나오면 계산기가 정상 작동하는 상태입니다.
+    </div>
+
+    <h2>원룸 이사 종류별 비용 차이</h2>
+
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>구분</th>
+          <th>내용</th>
+          <th>예상 비용</th>
+        </tr>
+        <tr>
+          <td>1톤 용달 운송</td>
+          <td>차량 운송 중심입니다. 짐 포장과 운반은 직접 해야 할 수 있습니다.</td>
+          <td class="price">약 4만 원부터</td>
+        </tr>
+        <tr>
+          <td>일반이사</td>
+          <td>고객이 포장하고 업체가 운반을 도와주는 방식입니다.</td>
+          <td class="price">약 12만 원에서 30만 원</td>
+        </tr>
+        <tr>
+          <td>반포장이사</td>
+          <td>큰 짐이나 일부 짐 포장을 업체가 도와주는 방식입니다.</td>
+          <td class="price">약 30만 원에서 45만 원</td>
+        </tr>
+        <tr>
+          <td>포장이사</td>
+          <td>포장, 운반, 배치까지 업체가 많이 맡는 방식입니다.</td>
+          <td class="price">약 50만 원 이상</td>
+        </tr>
+      </table>
+    </div>
+
+    <h2>견적 받을 때 꼭 물어볼 질문</h2>
+
+    <ol>
+      <li>이 금액에 차량비와 인건비가 모두 포함되어 있나요?</li>
+      <li>운송만 하는 용달인가요, 운반까지 도와주는 일반이사인가요?</li>
+      <li>사다리차가 필요하면 비용이 얼마인가요?</li>
+      <li>엘리베이터가 없으면 추가요금이 붙나요?</li>
+      <li>주차가 어려우면 추가요금이 있나요?</li>
+      <li>주말이나 손 없는 날에는 금액이 달라지나요?</li>
+      <li>가구 분해와 조립 비용이 포함되어 있나요?</li>
+      <li>지금 견적이 최종 금액인가요?</li>
+      <li>파손이나 분실이 생기면 어떻게 보상하나요?</li>
+      <li>계약 취소나 날짜 변경 시 위약금 기준은 어떻게 되나요?</li>
+    </ol>
+
+    <h2>이사비를 줄이는 현실적인 방법</h2>
+
+    <ul>
+      <li>이사 전에 안 쓰는 물건을 먼저 버리기</li>
+      <li>옷, 책, 잡동사니는 미리 박스에 정리하기</li>
+      <li>큰 가구는 새집에 꼭 필요한지 다시 생각하기</li>
+      <li>주말보다 평일 견적을 먼저 알아보기</li>
+      <li>손 없는 날이나 월말은 가능하면 피하기</li>
+      <li>견적은 최소 2곳에서 3곳 이상 비교하기</li>
+      <li>짐 사진을 미리 보내서 현장 추가요금을 줄이기</li>
+      <li>사다리차와 계단 작업 여부를 미리 확인하기</li>
+    </ul>
+
+    <div class="footer">
+      이 계산기는 참고용입니다. 실제 이사비는 업체, 날짜, 현장 조건에 따라 달라질 수 있습니다.
+      계약 전에는 반드시 최종 견적과 추가요금 조건을 확인하세요.
+    </div>
+  </div>
+
+  <script>
+    function calculateMoveCost() {
+      var distance = Number(document.getElementById("distance").value);
+      var load = Number(document.getElementById("load").value);
+      var moveType = Number(document.getElementById("moveType").value);
+
+      var weekend = document.getElementById("weekendFee").checked ? 50000 : 0;
+      var ladder = document.getElementById("ladderFee").checked ? 120000 : 0;
+      var noElevator = document.getElementById("noElevatorFee").checked ? 60000 : 0;
+      var parking = document.getElementById("parkingFee").checked ? 50000 : 0;
+      var furniture = document.getElementById("furnitureFee").checked ? 70000 : 0;
+
+      var total = distance + load + moveType + weekend + ladder + noElevator + parking + furniture;
+
+      var min = Math.round(total * 0.9 / 1000) * 1000;
+      var max = Math.round(total * 1.15 / 1000) * 1000;
+
+      document.getElementById("resultAmount").innerText =
+        min.toLocaleString("ko-KR") + "원 ~ " + max.toLocaleString("ko-KR") + "원";
+
+      document.getElementById("resultBox").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
